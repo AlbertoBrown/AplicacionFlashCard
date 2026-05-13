@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcards Código Penal Español</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">Entrenador interactivo</p>
+        <h1 id="page-title">Código Penal en flashcards</h1>
+        <p class="subtitle">Practica artículos, delitos, títulos, capítulos y categorías especiales con tarjetas giratorias, tests, repaso por errores y modo examen. Esta primera versión usa datos de ejemplo y queda preparada para cargar una base JSON completa.</p>
+      </div>
+
+      <aside class="stats" aria-label="Progreso de la sesión">
+        <div class="stat-grid">
+          <div class="stat-card"><span class="stat-value" id="hits">0</span><span class="stat-label">Aciertos</span></div>
+          <div class="stat-card"><span class="stat-value" id="misses">0</span><span class="stat-label">Errores</span></div>
+          <div class="stat-card"><span class="stat-value" id="percent">0%</span><span class="stat-label">Progreso</span></div>
+        </div>
+        <div class="progress-wrap" aria-label="Barra de progreso"><div class="progress-bar" id="progressBar"></div></div>
+      </aside>
+    </section>
+
+    <section class="layout">
+      <aside class="panel" aria-label="Panel de filtros">
+        <h2>Configurar estudio</h2>
+        <div class="field">
+          <label for="mode">Modalidad de juego</label>
+          <select id="mode">
+            <option value="article-to-crime">Adivinar delito por artículo</option>
+            <option value="crime-to-article">Adivinar artículo por delito</option>
+            <option value="title-chapter">Adivinar título o capítulo</option>
+            <option value="test">Preguntas tipo test</option>
+            <option value="random">Repaso aleatorio</option>
+            <option value="errors">Repaso por errores</option>
+            <option value="exam">Modo examen con puntuación final</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="articleFilter">Artículos concretos</label>
+          <input id="articleFilter" type="text" placeholder="Ej.: 138, 139, 510" />
+        </div>
+
+        <div class="field">
+          <label for="searchFilter">Buscar delito, título o capítulo</label>
+          <input id="searchFilter" type="text" placeholder="Ej.: homicidio, patrimonio, odio" />
+        </div>
+
+        <div class="field">
+          <label>Categorías y filtros especiales</label>
+          <div class="chips" id="filterChips"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="startBtn">Empezar</button>
+          <button class="btn secondary" id="resetBtn">Reiniciar</button>
+        </div>
+      </aside>
+
+      <section class="study-area" aria-live="polite">
+        <span class="mode-tag" id="modeTag">Modo flashcards</span>
+
+        <div id="flashcardView">
+          <div class="flashcard-stage">
+            <article class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Carta de estudio. Pulsa para girar.">
+              <div class="face front">
+                <p class="card-kicker" id="frontKicker">Pregunta</p>
+                <h2 class="card-title" id="frontTitle">Artículo 138 CP</h2>
+                <p class="card-subtitle">Piensa la respuesta y haz clic para girar la carta.</p>
+              </div>
+              <div class="face back">
+                <p class="card-kicker">Solución</p>
+                <h2 class="answer-title" id="backTitle">Homicidio</h2>
+                <div class="answer-meta" id="backMeta"></div>
+                <div class="pill-row" id="backPills"></div>
+              </div>
+            </article>
+          </div>
+          <div class="controls">
+            <button class="btn secondary" id="showAnswerBtn">Mostrar respuesta</button>
+            <button class="btn success" id="knownBtn">Correcto</button>
+            <button class="btn danger" id="unknownBtn">Incorrecto</button>
+            <button class="btn" id="nextBtn">Siguiente</button>
+          </div>
+        </div>
+
+        <div id="quizView" class="quiz-panel hidden">
+          <h2>Pregunta tipo test</h2>
+          <p class="question" id="quizQuestion"></p>
+          <div class="options" id="quizOptions"></div>
+          <div class="feedback" id="quizFeedback">Selecciona una opción para ver la explicación.</div>
+          <div class="controls" style="margin-top: 16px;">
+            <button class="btn" id="quizNextBtn">Siguiente pregunta</button>
+          </div>
+        </div>
+
+        <div id="resultsView" class="results-panel hidden">
+          <h2>Resultado del examen</h2>
+          <p class="question" id="resultsText"></p>
+          <div class="controls">
+            <button class="btn" id="repeatErrorsBtn">Repasar errores</button>
+            <button class="btn secondary" id="newExamBtn">Nuevo examen</button>
+          </div>
+        </div>
+
+        <div id="emptyView" class="empty hidden">No hay tarjetas que coincidan con los filtros seleccionados. Ajusta los filtros o reinicia la sesión.</div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
